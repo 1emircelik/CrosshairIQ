@@ -27,9 +27,10 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Fix legacy jcenter in video_thumbnail
+      - name: Fix legacy gradle config in video_thumbnail
         run: |
           find ~/.pub-cache/hosted/pub.dev/video_thumbnail-* -name "build.gradle" -exec sed -i 's/jcenter()/mavenCentral()/g' {} +
+          find ~/.pub-cache/hosted/pub.dev/video_thumbnail-* -name "build.gradle" -exec sed -i 's/compileSdkVersion 33/compileSdkVersion 35/g' {} +
 
       - name: Build APK
         run: flutter build apk --release
